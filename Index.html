@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web Absen High Version</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }body {
+  overflow-x: hidden;
+  background: linear-gradient(135deg, #0f172a, #111827, #1e293b);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: white;
+}
+
+.bg-animation {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 30%),
+              radial-gradient(circle at bottom right, rgba(168,85,247,0.15), transparent 30%);
+  animation: moveBg 8s infinite alternate ease-in-out;
+  z-index: 0;
+}
+
+@keyframes moveBg {
+  from {
+    transform: scale(1) translateY(0px);
+  }
+  to {
+    transform: scale(1.1) translateY(-10px);
+  }
+}
+
+.container {
+  width: 100%;
+  max-width: 500px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 30px;
+  padding: 25px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 28px;
+}
+
+.input-group {
+  margin-bottom: 15px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: bold;
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  box-shadow: 0 0 20px rgba(56,189,248,0.3);
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #38bdf8;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 10px;
+}
+
+button:hover {
+  box-shadow: 0 0 30px rgba(56,189,248,0.6);
+  background: #0ea5e9;
+  transform: scale(1.02);
+}
+
+.success {
+  background: rgba(34,197,94,0.2);
+  border: 1px solid #22c55e;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.error {
+  background: rgba(239,68,68,0.2);
+  border: 1px solid #ef4444;
+  padding: 12px;
+  border-radius: 10px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  background: rgba(255,255,255,0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+th, td {
+  padding: 10px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-size: 14px;
+}
+
+th {
+  background: rgba(255,255,255,0.1);
+}
+
+.footer {
+  text-align: center;
+  margin-top: 20px;
+  opacity: 0.7;
+  font-size: 13px;
+}
+
+  </style>
+</head>
+<body>
+  <div class="bg-animation"></div>
+  <div class="container">
+    <h1>👑 Web Absen Ultra High</h1>
+    <div id="jam" style="text-align:center;font-size:18px;font-weight:bold;margin-bottom:10px;"></div>
+    <p style="text-align:center;margin-bottom:20px;opacity:0.8;">
+      Sistem Absensi Modern Owner Edition
+    </p><div class="input-group">
+  <label>Nama</label>
+  <input type="text" id="nama" placeholder="Masukkan nama" />
+</div>
+
+<div class="input-group">
+  <label>Kode Absen</label>
+  <input type="password" id="kode" placeholder="Masukkan kode" />
+</div>
+
+<button onclick="absen()">✅ Absen Sekarang</button>
+
+<hr style="margin:20px 0;border:1px solid rgba(255,255,255,0.1)">
+
+<h2 style="text-align:center;margin-bottom:15px;">🔐 Panel Owner</h2>
+
+<div class="input-group">
+  <label>Kode Owner</label>
+  <input type="password" id="owner" placeholder="Masukkan kode owner" />
+</div>
+
+<div class="input-group">
+  <label>Buat Kode Absen Baru</label>
+  <input type="text" id="kodeBaru" placeholder="Contoh: ABSEN2026" />
+</div>
+
+<button onclick="buatKodeBaru()">🔐 Buat Kode Baru</button>
+
+<div id="hasil"></div>
+
+<table>
+  <thead>
+    <tr>
+      <th>🔥 No</th>
+      <th>👤 Nama Yang Sudah Absen</th>
+      <th>🕒 Waktu</th>
+    </tr>
+  </thead>
+  <tbody id="dataAbsen"></tbody>
+</table>
+
+<button onclick="hapusSemuaAbsen()" style="background:#ef4444; margin-top:15px;">
+  🗑 Reset Semua Data
+</button>
+
+<div id="totalAbsen" style="margin-top:15px;text-align:center;font-weight:bold;">
+  Total Absen: 0 Orang
+</div>
+
+<div class="footer">
+  © 2026 Wayah Developer | Ultra High Attendance System
+</div>
+
+  </div>  <script>
+    // Kode khusus untuk user biasa
+    const kodeBenar = "MENTARI2026HIGH";
+
+    // Kode owner untuk membuat kode baru
+    // ===============================
+    // OWNER SYSTEM
+    // ===============================
+    const ownerCode = "wayah321";
+
+    // Menyimpan kode aktif
+    let kodeAktif = kodeBenar;
+
+    let daftarAbsen = JSON.parse(localStorage.getItem("absensi")) || [];
+
+    function absen() {
+      const nama = document.getElementById("nama").value.trim();
+      const kode = document.getElementById("kode").value.trim();
+      const hasil = document.getElementById("hasil");
+
+      if (nama === "" || kode === "") {
+        hasil.innerHTML = '<div class="error">❌ Semua data wajib diisi!</div>';
+        return;
+      }
+
+      if (kode !== kodeAktif) {
+        hasil.innerHTML = '<div class="error">❌ Kode absen salah!</div>';
+        return;
+      }
+
+      const waktu = new Date().toLocaleString("id-ID");
+
+      // Cegah nama absen dua kali
+      const sudahAbsen = daftarAbsen.find(data => data.nama.toLowerCase() === nama.toLowerCase());
+
+      if (sudahAbsen) {
+        hasil.innerHTML = '<div class="error">❌ Nama sudah melakukan absen!</div>';
+        return;
+      }
+
+      daftarAbsen.push({
+        nama: nama,
+        waktu: waktu
+      });
+
+      hasil.innerHTML = '<div class="success">✅ Absen berhasil!</div>';
+
+      localStorage.setItem("absensi", JSON.stringify(daftarAbsen));
+
+      tampilkanAbsen();
+
+      document.getElementById("nama").value = "";
+      document.getElementById("kode").value = "";
+    }
+
+    function buatKodeBaru() {
+      const owner = document.getElementById("owner").value.trim();
+      const kodeBaru = document.getElementById("kodeBaru").value.trim();
+      const hasil = document.getElementById("hasil");
+
+      if (owner !== ownerCode) {
+        hasil.innerHTML = '<div class="error">❌ Kode owner salah!</div>';
+        return;
+      }
+
+      if (kodeBaru === "") {
+        hasil.innerHTML = '<div class="error">❌ Kode baru tidak boleh kosong!</div>';
+        return;
+      }
+
+      kodeAktif = kodeBaru;
+
+      hasil.innerHTML = `<div class="success">✅ Kode absen baru berhasil dibuat: <b>${kodeAktif}</b></div>`;
+
+      document.getElementById("owner").value = "";
+      document.getElementById("kodeBaru").value = "";
+    }
+
+    function hapusSemuaAbsen() {
+      const owner = prompt("Masukkan kode owner untuk reset data:");
+
+      if (owner !== ownerCode) {
+        alert("Kode owner salah!");
+        return;
+      }
+
+      if (confirm("Yakin ingin menghapus semua data absen?")) {
+        daftarAbsen = [];
+        localStorage.removeItem("absensi");
+        tampilkanAbsen();
+        alert("Data absen berhasil dihapus!");
+      }
+    }
+
+    function tampilkanAbsen() {
+      const tbody = document.getElementById("dataAbsen");
+      tbody.innerHTML = "";
+
+      document.getElementById("totalAbsen").innerHTML = `👥 Total Absen: ${daftarAbsen.length} Orang`;
+
+      daftarAbsen.forEach((data, index) => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${index + 1}</td>
+            <td>${data.nama}</td>
+            <td>${data.waktu}</td>
+          </tr>
+        `;
+      });
+    }
+  
+    // Jam realtime
+    setInterval(() => {
+      const sekarang = new Date();
+      document.getElementById("jam").innerHTML = "🕒 " + sekarang.toLocaleTimeString("id-ID");
+    }, 1000);
+
+    // Tampilkan data saat web dibuka
+    tampilkanAbsen();
+  </script></body>
+</html>
